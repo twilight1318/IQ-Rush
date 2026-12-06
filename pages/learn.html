@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Learn Library – AptiQuest Placement Battle Arena</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&family=Space+Grotesk:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/learning.css">
+  <link rel="stylesheet" href="../css/responsive.css">
+</head>
+<body data-root="..">
+  <div id="aq-navbar"></div>
+
+  <main class="page-shell">
+    <div class="container">
+      <div class="learn-layout">
+        <!-- Topic Sidebar -->
+        <aside class="glass-card topic-sidebar" aria-label="Aptitude Topics">
+          <div class="mb-2">
+            <span class="section-eyebrow">📘 48 CONCEPT MODULES</span>
+            <h2 style="font-size:1.25rem;">Learning Library</h2>
+          </div>
+
+          <div class="form-group" style="margin-bottom:12px;">
+            <input type="search" id="learn-search" class="form-control" placeholder="Search topic..." aria-label="Search topics">
+          </div>
+
+          <div class="cat-tabs">
+            <button type="button" class="cat-tab active" data-cat="all">All (48)</button>
+            <button type="button" class="cat-tab" data-cat="quant">Quant (20)</button>
+            <button type="button" class="cat-tab" data-cat="logical">Logic (15)</button>
+            <button type="button" class="cat-tab" data-cat="verbal">Verbal (13)</button>
+          </div>
+
+          <div class="topic-list" id="learn-topic-list"></div>
+        </aside>
+
+        <!-- Lesson Content Panel -->
+        <section class="lesson-panel" id="learn-lesson-stage"></section>
+      </div>
+    </div>
+  </main>
+
+  <div id="aq-footer"></div>
+
+  <script src="../js/firebase-config.js"></script>
+  <script src="../js/firebase-service.js"></script>
+  <script src="../js/app.js"></script>
+  <script src="../data/lessons-quant.js"></script>
+  <script src="../data/lessons-logical.js"></script>
+  <script src="../data/lessons-verbal.js"></script>
+  <script src="../data/lessons.js"></script>
+  <script src="../js/learning.js"></script>
+</body>
+</html>
+

@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Register – AptiQuest Placement Battle Arena</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&family=Space+Grotesk:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body data-root=".">
+  <div id="aq-navbar"></div>
+
+  <main class="auth-wrapper">
+    <div class="container" style="display:grid;place-items:center;">
+      <div class="glass-card auth-card">
+        <span class="pill-badge purple mb-2">🚀 CREATE PLAYER PROFILE</span>
+        <h1 class="mb-1" style="font-size:1.85rem;">Join AptiQuest Arena</h1>
+        <p class="text-muted mb-3" style="font-size:0.9rem;">
+          Start at Level 1 with 100 Bonus Coins and 1 Free Streak Freeze.
+        </p>
+
+        <div id="reg-alert" class="alert-banner hidden"></div>
+
+        <form id="register-form" novalidate>
+          <div class="form-group">
+            <label class="form-label" for="reg-name">Full Name / Gamertag</label>
+            <input class="form-control" type="text" id="reg-name" placeholder="e.g. Aarav Sharma" required>
+            <span class="form-error" id="reg-name-err"></span>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="reg-email">Email Address</label>
+            <input class="form-control" type="email" id="reg-email" placeholder="you@college.edu" required>
+            <span class="form-error" id="reg-email-err"></span>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="reg-password">Password (min 6 chars)</label>
+            <input class="form-control" type="password" id="reg-password" placeholder="Create a strong password" required>
+            <span class="form-error" id="reg-pass-err"></span>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="reg-confirm">Confirm Password</label>
+            <input class="form-control" type="password" id="reg-confirm" placeholder="Repeat your password" required>
+            <span class="form-error" id="reg-confirm-err"></span>
+          </div>
+
+          <button type="submit" class="btn btn-primary" style="width:100%;">⚔️ Create Account & Start</button>
+        </form>
+
+        <div class="flex-between mt-3">
+          <span class="text-muted" style="font-size:0.86rem;">Already registered?</span>
+          <a href="login.html" class="text-cyan" style="font-size:0.88rem;font-weight:600;">Sign In →</a>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <div id="aq-footer"></div>
+
+  <script src="js/firebase-config.js"></script>
+  <script src="js/firebase-service.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/auth.js"></script>
+  <script>
+    (function () {
+      window.AptiQuest.renderNavbar('');
+      window.AptiQuest.renderFooter();
+
+      var alertEl = document.getElementById('reg-alert');
+      function showAlert(msg, type) {
+        alertEl.className = 'alert-banner ' + type;
+        alertEl.textContent = msg;
+        alertEl.classList.remove('hidden');
+      }
+
+      document.getElementById('register-form').addEventListener('submit', function (e) {
+        e.preventDefault();
+        alertEl.classList.add('hidden');
+        ['reg-name-err', 'reg-email-err', 'reg-pass-err', 'reg-confirm-err'].forEach(function (id) {
+          document.getElementById(id).textContent = '';
+        });
+
+        var name = document.getElementById('reg-name').value.trim();
+        var email = document.getElementById('reg-email').value.trim();
+        var password = document.getElementById('reg-password').value;
+        var confirmPassword = document.getElementById('reg-confirm').value;
+
+        var valid = true;
+        if (name.length < 2) {
+          document.getElementById('reg-name-err').textContent = 'Enter at least 2 characters.';
+          valid = false;
+        }
+        if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+          document.getElementById('reg-email-err').textContent = 'Enter a valid email address.';
+          valid = false;
+        }
+        if (password.length < 6) {
+          document.getElementById('reg-pass-err').textContent = 'Password must be at least 6 characters.';
+          valid = false;
+        }
+        if (password !== confirmPassword) {
+          document.getElementById('reg-confirm-err').textContent = 'Passwords do not match.';
+          valid = false;
+        }
+        if (!valid) return;
+
+        window.AptiQuestAuth.registerUser({
+          name: name,
+          email: email,
+          password: password,
+          confirmPassword: confirmPassword
+        })
+          .then(function () {
+            showAlert('Account created! Redirecting to Student Dashboard...', 'success');
+            setTimeout(function () { window.location.href = 'dashboard.html'; }, 650);
+          })
+          .catch(function (err) {
+            showAlert(err.message || 'Registration failed.', 'error');
+          });
+      });
+    })();
+  </script>
+</body>
+</html>
+

@@ -1,0 +1,103 @@
+/* ==========================================================================
+   AptiQuest – Responsive Media Queries (Laptop, Tablet, Mobile)
+   ========================================================================== */
+
+@media (max-width: 1120px) {
+  .nav-links {
+    display: none;
+  }
+
+  .mobile-menu-btn {
+    display: grid;
+  }
+
+  .hero-grid,
+  .dash-hero,
+  .dash-main-grid,
+  .learn-layout,
+  .exam-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .topic-sidebar {
+    position: static;
+    max-height: 360px;
+  }
+
+  .footer-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 900px) {
+  .grid-4,
+  .stat-grid-4 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .grid-3 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .lb-row {
+    grid-template-columns: 48px 1.4fr 100px 90px;
+  }
+
+  .lb-hide-md {
+    display: none;
+  }
+}
+
+@media (max-width: 680px) {
+  .container {
+    padding: 0 16px;
+  }
+
+  .grid-3,
+  .grid-2,
+  .preview-duo,
+  .inline-opt-list,
+  .footer-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .grid-4,
+  .stat-grid-4 {
+    grid-template-columns: 1fr;
+  }
+
+  .formula-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .nav-xp-pill {
+    display: none;
+  }
+
+  .player-header {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .streak-calendar-grid,
+  .streak-week-strip {
+    gap: 5px;
+  }
+
+  .lb-row {
+    grid-template-columns: 44px 1fr 86px;
+    padding: 12px;
+  }
+
+  .lb-hide-sm {
+    display: none;
+  }
+
+  .toast-container {
+    left: 16px;
+    right: 16px;
+    bottom: 16px;
+    max-width: none;
+  }
+}
+

@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Student Dashboard – AptiQuest Placement Battle Arena</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&family=Space+Grotesk:wght@600;700;800&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/dashboard.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+
+<body data-root=".">
+  <div id="aq-navbar"></div>
+
+  <main class="page-shell">
+    <div class="container">
+      <!-- Friendly Daily Challenge Banner -->
+      <div id="dash-daily-banner" class="alert-banner info"></div>
+
+      <!-- Player Profile & Streak Hero -->
+      <section class="dash-hero">
+        <div class="glass-card player-banner">
+          <div class="flex-between flex-wrap">
+            <div class="player-header">
+              <div class="player-avatar-lg" id="dash-avatar">C</div>
+              <div>
+                <div class="flex-center flex-wrap">
+                  <h1 id="dash-name" style="font-size:1.7rem;">Challenger</h1>
+                  <span class="pill-badge purple" id="dash-mode-badge">Local Profile</span>
+                </div>
+                <div class="flex-center flex-wrap mt-1">
+                  <span class="level-ring-badge" id="dash-level-badge">Level 1 – Beginner</span>
+                  <span class="pill-badge amber" id="dash-coins">100 Coins</span>
+                </div>
+              </div>
+            </div>
+            <div class="flex-center">
+              <a href="pages/profile.html" class="btn btn-outline btn-sm">Profile & History</a>
+              <button type="button" class="btn btn-ghost btn-sm" id="dash-auth-action">Sign Out</button>
+            </div>
+          </div>
+
+          <div>
+            <div class="flex-between mb-1">
+              <span class="text-muted" style="font-size:0.86rem;font-weight:600;">LEVEL PROGRESSION</span>
+              <span class="mono text-cyan" style="font-weight:700;" id="dash-xp-total">0 XP</span>
+            </div>
+            <div class="xp-meter-track">
+              <div class="xp-meter-fill" id="dash-xp-bar" style="width: 6%;"></div>
+            </div>
+            <div class="flex-between mt-1 flex-wrap" style="font-size:0.82rem;">
+              <span class="text-muted" id="dash-xp-next-text">250 XP to next level</span>
+              <span class="text-muted">Today's Goal: <strong id="dash-today-qs">0 / 15</strong></span>
+            </div>
+            <div class="xp-meter-track mt-1" style="height:6px;">
+              <div class="xp-meter-fill" id="dash-today-bar"
+                style="width:0%;background:linear-gradient(90deg,#10b981,#06b6d4);"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Streak Card -->
+        <div class="glass-card streak-card">
+          <div class="flex-between">
+            <div>
+              <span class="section-eyebrow" style="color:var(--amber);">🔥 STREAK ENGINE</span>
+              <h2 id="stat-streak" style="font-size:2rem;">0 Days</h2>
+              <div class="text-muted" style="font-size:0.84rem;" id="stat-longest-streak">Longest: 0 Days</div>
+            </div>
+            <div style="text-align:right;">
+              <div class="pill-badge cyan">❄️ Freezes: <span id="dash-freeze-count">1</span></div>
+              <div class="mt-2">
+                <button type="button" class="btn btn-outline btn-sm" id="dash-buy-freeze-btn">+ Freeze (150
+                  Coins)</button>
+              </div>
+            </div>
+          </div>
+          <div class="streak-week-strip" id="dash-streak-strip"></div>
+          <div class="mt-3 flex-between">
+            <span class="text-muted" style="font-size:0.8rem;">Milestones: 7d • 15d • 30d</span>
+            <a href="pages/daily-challenge.html" class="text-cyan" style="font-size:0.84rem;font-weight:600;">Streak
+              Calendar →</a>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4 Key Stat Cards -->
+      <section class="stat-grid-4">
+        <div class="glass-card stat-card">
+          <span class="stat-label">Questions Attempted</span>
+          <span class="stat-value text-cyan" id="stat-attempted">0</span>
+          <span class="stat-sub" id="stat-correct-sub">0 correct • 0 incorrect</span>
+        </div>
+        <div class="glass-card stat-card">
+          <span class="stat-label">Overall Accuracy</span>
+          <span class="stat-value text-emerald" id="stat-accuracy">0%</span>
+          <span class="stat-sub" id="stat-avg-time">Avg response: 0.0s</span>
+        </div>
+        <div class="glass-card stat-card">
+          <span class="stat-label">Lessons Completed</span>
+          <span class="stat-value text-purple" id="stat-lessons">0 / 48</span>
+          <span class="stat-sub" id="stat-badges-sub">0 badges unlocked</span>
+        </div>
+        <div class="glass-card stat-card">
+          <span class="stat-label">Quick Launch</span>
+          <div class="flex-center flex-wrap mt-1">
+            <a href="pages/practice.html" class="btn btn-primary btn-sm">Practice</a>
+            <a href="pages/battle.html" class="btn btn-secondary btn-sm">Battle</a>
+            <a href="pages/mock-tests.html" class="btn btn-outline btn-sm">Mock Test</a>
+          </div>
+        </div>
+      </section>
+
+      <!-- Analytics Charts -->
+      <section class="dash-main-grid">
+        <div class="glass-card chart-card">
+          <div class="flex-between">
+            <div>
+              <h3>Weekly Activity Graph</h3>
+              <p class="text-muted" style="font-size:0.84rem;">Questions practiced & XP earned over the last 7 days</p>
+            </div>
+          </div>
+          <div class="chart-wrap">
+            <canvas id="weekly-activity-chart"></canvas>
+            <div id="weekly-chart-fallback" class="hidden"></div>
+          </div>
+        </div>
+
+        <div class="glass-card chart-card">
+          <div>
+            <h3>Topic-Wise Accuracy</h3>
+            <p class="text-muted" style="font-size:0.84rem;">Your strongest and weakest aptitude areas</p>
+          </div>
+          <div class="chart-wrap">
+            <canvas id="topic-perf-chart"></canvas>
+            <div id="topic-chart-fallback" class="hidden"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Smart Recommendations & Topic Progress -->
+      <section class="grid-2 mb-4">
+        <div class="glass-card">
+          <span class="section-eyebrow">🧠 SMART ANALYTICS COACH</span>
+          <h3 class="mb-2">Personalized Recommendations</h3>
+          <div id="dash-recommendations"></div>
+        </div>
+
+        <div class="glass-card">
+          <div class="grid-2" style="gap:16px;">
+            <div>
+              <h3 class="mb-2" style="font-size:1.05rem;">Recently Completed</h3>
+              <div id="dash-completed-topics"></div>
+            </div>
+            <div>
+              <h3 class="mb-2" style="font-size:1.05rem;">Recommended Next</h3>
+              <div id="dash-next-topics"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Achievement Gallery -->
+      <section class="glass-card">
+        <div class="section-header" style="margin-bottom:18px;">
+          <div>
+            <span class="section-eyebrow">🏅 TROPHY VAULT</span>
+            <h3>Achievement Gallery</h3>
+          </div>
+          <a href="pages/profile.html" class="btn btn-outline btn-sm">View Full Profile →</a>
+        </div>
+        <div class="badge-grid" id="dash-achievements"></div>
+      </section>
+    </div>
+  </main>
+
+  <div id="aq-footer"></div>
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+  <script src="js/firebase-config.js"></script>
+  <script src="js/firebase-service.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="data/lessons-quant.js"></script>
+  <script src="data/lessons-logical.js"></script>
+  <script src="data/lessons-verbal.js"></script>
+  <script src="data/lessons.js"></script>
+  <script src="js/analytics.js"></script>
+  <script src="js/dashboard.js"></script>
+</body>
+
+</html>

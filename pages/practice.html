@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Practice Arena – AptiQuest Placement Battle Arena</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&family=Space+Grotesk:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/learning.css">
+  <link rel="stylesheet" href="../css/games.css">
+  <link rel="stylesheet" href="../css/responsive.css">
+</head>
+<body data-root="..">
+  <div id="aq-navbar"></div>
+
+  <main class="page-shell">
+    <div class="container">
+      <div class="section-header">
+        <div>
+          <span class="section-eyebrow">🎯 INTERACTIVE QUESTION TRAINING</span>
+          <h1 class="section-title">Practice Arena</h1>
+          <p class="section-subtitle">Select any topic and difficulty tier, solve against the countdown clock, get instant feedback, and review every solution.</p>
+        </div>
+      </div>
+
+      <!-- Setup Panel -->
+      <section id="pa-setup-panel" class="glass-card" style="max-width:780px;margin:0 auto;">
+        <h2 class="mb-3" style="font-size:1.35rem;">Configure Practice Session</h2>
+        <div class="grid-3">
+          <div class="form-group">
+            <label class="form-label" for="pa-topic-select">Topic</label>
+            <select id="pa-topic-select" class="form-control">
+              <option value="all">All 48 Aptitude Topics</option>
+              <option value="bookmarked">⭐ Bookmarked Questions</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="pa-diff-select">Difficulty Level</label>
+            <select id="pa-diff-select" class="form-control">
+              <option value="all">All Difficulty Levels</option>
+              <option value="Beginner">Beginner (+10 XP)</option>
+              <option value="Intermediate">Intermediate (+15 XP)</option>
+              <option value="Advanced">Advanced (+20 XP)</option>
+              <option value="Placement Level">Placement Level (+25 XP)</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="pa-count-select">Questions</label>
+            <select id="pa-count-select" class="form-control">
+              <option value="5">5 Questions</option>
+              <option value="10" selected>10 Questions</option>
+              <option value="15">15 Questions</option>
+              <option value="20">20 Questions</option>
+            </select>
+          </div>
+        </div>
+        <button type="button" id="pa-start-btn" class="btn btn-primary btn-lg mt-2">⚡ Launch Practice Session</button>
+      </section>
+
+      <!-- Active Arena -->
+      <section id="pa-arena-panel" class="hidden"></section>
+
+      <!-- Review Summary -->
+      <section id="pa-review-panel" class="hidden"></section>
+    </div>
+  </main>
+
+  <div id="aq-footer"></div>
+
+  <script src="../js/firebase-config.js"></script>
+  <script src="../js/firebase-service.js"></script>
+  <script src="../js/app.js"></script>
+  <script src="../data/lessons-quant.js"></script>
+  <script src="../data/lessons-logical.js"></script>
+  <script src="../data/lessons-verbal.js"></script>
+  <script src="../data/lessons.js"></script>
+  <script src="../data/questions.js"></script>
+  <script src="../js/practice.js"></script>
+</body>
+</html>
+

@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Formula Book – AptiQuest Placement Battle Arena</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&family=Space+Grotesk:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/learning.css">
+  <link rel="stylesheet" href="../css/responsive.css">
+</head>
+<body data-root="..">
+  <div id="aq-navbar"></div>
+
+  <main class="page-shell">
+    <div class="container">
+      <div class="section-header">
+        <div>
+          <span class="section-eyebrow">📐 18 ESSENTIAL CATEGORIES</span>
+          <h1 class="section-title">AptiQuest Formula Book</h1>
+          <p class="section-subtitle">Search mathematical formulas, bookmark high-yield shortcuts, review recently viewed cards, or practice with 3D Flashcards.</p>
+        </div>
+        <div class="flex-center flex-wrap">
+          <button type="button" id="toggle-quick-rev" class="btn btn-outline btn-sm">⚡ Quick Revision Mode</button>
+          <button type="button" id="toggle-flashcards" class="btn btn-outline btn-sm">🃏 Flashcards Mode</button>
+        </div>
+      </div>
+
+      <!-- Toolbar -->
+      <div class="glass-card mb-3">
+        <div class="formula-toolbar" style="margin-bottom:12px;">
+          <input type="search" id="formula-search" class="form-control" style="max-width:360px;" placeholder="Search formula, variable, or shortcut...">
+          <select id="formula-topic-filter" class="form-control" style="max-width:260px;" aria-label="Filter by topic">
+            <option value="all">All 18 Formula Topics</option>
+            <option value="bookmarked">⭐ Bookmarked Formulas</option>
+          </select>
+        </div>
+        <div>
+          <span class="text-muted" style="font-size:0.78rem;font-weight:700;text-transform:uppercase;letter-spacing:0.06em;">Recently Viewed:</span>
+          <div class="flex-center flex-wrap mt-1" id="recent-formulas-strip"></div>
+        </div>
+      </div>
+
+      <div id="flashcard-stage" class="hidden"></div>
+      <div class="formula-grid" id="formula-grid"></div>
+    </div>
+  </main>
+
+  <div id="aq-footer"></div>
+
+  <script src="../js/firebase-config.js"></script>
+  <script src="../js/firebase-service.js"></script>
+  <script src="../js/app.js"></script>
+  <script src="../data/formulas.js"></script>
+  <script src="../js/formulas.js"></script>
+</body>
+</html>
+

@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AptiQuest – The Placement Battle Arena</title>
+  <meta name="description" content="AptiQuest is a gamified campus placement aptitude learning arena covering Quantitative Aptitude, Logical Reasoning, and Verbal Ability.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&family=Space+Grotesk:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/dashboard.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body data-root=".">
+  <div id="aq-navbar"></div>
+
+  <main>
+    <!-- HERO SECTION -->
+    <section class="hero-section">
+      <div class="container hero-grid">
+        <div>
+          <span class="pill-badge cyan">⚡ GAMIFIED PLACEMENT PREPARATION PLATFORM</span>
+          <h1 class="hero-title">
+            LEVEL UP YOUR <span class="gradient-text">APTITUDE.</span><br>
+            CONQUER YOUR <span class="gradient-text">PLACEMENTS.</span>
+          </h1>
+          <p class="hero-subtitle">
+            Learn smarter. Practise daily. Build your streak. Get placement ready.
+          </p>
+          <div class="hero-cta-row">
+            <a href="pages/learn.html" class="btn btn-primary btn-lg">📘 Start Learning</a>
+            <a href="pages/battle.html" class="btn btn-secondary btn-lg">⚔️ Enter Battle Arena</a>
+            <a href="dashboard.html" class="btn btn-outline btn-lg">🎮 My Dashboard</a>
+          </div>
+
+          <div class="hero-trust-strip">
+            <div class="hero-trust-item">
+              <span class="hero-trust-value text-cyan">48</span>
+              <span class="hero-trust-label">Structured Concept Modules</span>
+            </div>
+            <div class="hero-trust-item">
+              <span class="hero-trust-value text-purple">18</span>
+              <span class="hero-trust-label">Formula Book Categories</span>
+            </div>
+            <div class="hero-trust-item">
+              <span class="hero-trust-value text-blue">5</span>
+              <span class="hero-trust-label">Battle & Mock Test Modes</span>
+            </div>
+            <div class="hero-trust-item">
+              <span class="hero-trust-value text-emerald">10</span>
+              <span class="hero-trust-label">Daily Challenge Questions</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Animated Gaming HUD & Preview Cards -->
+        <div class="hero-visual">
+          <div class="glass-card arena-holo-card">
+            <div class="holo-top-bar">
+              <div class="flex-center">
+                <span class="pulse-dot"></span>
+                <span style="font-size:0.84rem;font-weight:600;color:var(--neon-cyan-light);">ARENA COMMAND HUD</span>
+              </div>
+              <span class="pill-badge purple" id="home-level-pill">Level 1 • Beginner</span>
+            </div>
+
+            <!-- Gaming SVG Shield / Crest Illustration -->
+            <div style="display:flex;align-items:center;gap:18px;margin-bottom:18px;">
+              <svg width="84" height="84" viewBox="0 0 100 100" aria-hidden="true" style="flex-shrink:0;">
+                <defs>
+                  <linearGradient id="aqShieldGrad" x1="0" y1="0" x2="1" y2="1">
+                    <stop offset="0%" stop-color="#22d3ee"/>
+                    <stop offset="50%" stop-color="#3b82f6"/>
+                    <stop offset="100%" stop-color="#9333ea"/>
+                  </linearGradient>
+                </defs>
+                <polygon points="50,6 90,26 84,70 50,94 16,70 10,26" fill="rgba(15,22,46,0.9)" stroke="url(#aqShieldGrad)" stroke-width="4"/>
+                <polygon points="50,18 78,32 74,64 50,82 26,64 22,32" fill="rgba(6,182,212,0.12)" stroke="#22d3ee" stroke-width="1.5" stroke-dasharray="4 3"/>
+                <path d="M53 26 L36 54 H50 L46 74 L65 45 H51 Z" fill="url(#aqShieldGrad)"/>
+              </svg>
+              <div style="flex:1;">
+                <div class="flex-between mb-1">
+                  <span style="font-weight:700;" id="home-player-name">Guest Challenger</span>
+                  <span class="mono text-cyan" id="home-xp-label">0 XP</span>
+                </div>
+                <div class="xp-meter-track">
+                  <div class="xp-meter-fill" id="home-xp-bar" style="width: 12%;"></div>
+                </div>
+                <div class="text-muted mt-1" style="font-size:0.78rem;" id="home-xp-next">250 XP to Level 2 – Learner</div>
+              </div>
+            </div>
+
+            <div class="preview-duo">
+              <div class="glass-card-sm">
+                <div class="text-muted" style="font-size:0.76rem;font-weight:600;">DAILY STREAK</div>
+                <div class="mt-1" style="font-size:1.4rem;font-weight:800;color:var(--amber);" id="home-streak-val">🔥 0 Days</div>
+                <div class="text-muted" style="font-size:0.76rem;" id="home-streak-msg">Complete today's 10-Q sprint</div>
+              </div>
+              <div class="glass-card-sm">
+                <div class="text-muted" style="font-size:0.76rem;font-weight:600;">TODAY'S QUEST</div>
+                <div class="mt-1" style="font-size:1.05rem;font-weight:700;" id="home-daily-status">10 Mixed Questions</div>
+                <a href="pages/daily-challenge.html" class="text-cyan" style="font-size:0.8rem;font-weight:600;display:inline-block;margin-top:4px;">Launch Challenge →</a>
+              </div>
+            </div>
+          </div>
+
+          <div class="glass-card-sm flex-between">
+            <div>
+              <div style="font-size:0.82rem;font-weight:700;color:var(--neon-purple-light);">QUICK REVISION FLASHCARDS</div>
+              <div class="text-muted" style="font-size:0.82rem;">Percentages, Profit & Loss, Time & Work, Trains & more</div>
+            </div>
+            <a href="pages/formulas.html" class="btn btn-outline btn-sm">Open Book</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- LEARNING CATEGORIES -->
+    <section class="section">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="section-eyebrow">⚡ CURRICULUM ARSENAL</span>
+            <h2 class="section-title">Three Pillars of Placement Mastery</h2>
+            <p class="section-subtitle">Every topic includes beginner-friendly explanations, rules, formulas, shortcuts, solved examples, common mistakes, and tiered practice.</p>
+          </div>
+          <a href="pages/learn.html" class="btn btn-outline">Explore All 48 Topics →</a>
+        </div>
+
+        <div class="grid-3">
+          <div class="glass-card interactive">
+            <div class="icon-box">📐</div>
+            <span class="pill-badge cyan mb-2">20 Modules</span>
+            <h3>Quantitative Aptitude</h3>
+            <p class="text-muted mt-1" style="font-size:0.92rem;">
+              Number System, Percentages, Profit & Loss, Time & Work, Speed & Distance, Permutations, Probability, Data Interpretation, and Mensuration.
+            </p>
+            <a href="pages/learn.html?cat=quant" class="btn btn-outline btn-sm mt-3">Master Quant →</a>
+          </div>
+
+          <div class="glass-card interactive">
+            <div class="icon-box purple">🧠</div>
+            <span class="pill-badge purple mb-2">15 Modules</span>
+            <h3>Logical Reasoning</h3>
+            <p class="text-muted mt-1" style="font-size:0.92rem;">
+              Number & Alphabet Series, Coding-Decoding, Blood Relations, Direction Sense, Seating Arrangement, Syllogisms, Clocks, Calendars, and Puzzles.
+            </p>
+            <a href="pages/learn.html?cat=logical" class="btn btn-outline btn-sm mt-3">Train Logic →</a>
+          </div>
+
+          <div class="glass-card interactive">
+            <div class="icon-box blue">✍️</div>
+            <span class="pill-badge mb-2">13 Modules</span>
+            <h3>Verbal Ability</h3>
+            <p class="text-muted mt-1" style="font-size:0.92rem;">
+              Grammar, Tenses, Subject-Verb Agreement, Articles & Prepositions, Synonyms/Antonyms, Para Jumbles, Reading Comprehension, and Error Spotting.
+            </p>
+            <a href="pages/learn.html?cat=verbal" class="btn btn-outline btn-sm mt-3">Sharpen Verbal →</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- POPULAR TOPICS & DAILY CHALLENGE PREVIEW -->
+    <section class="section" style="padding-top:20px;">
+      <div class="container">
+        <div class="grid-2">
+          <div class="glass-card">
+            <div class="flex-between mb-3">
+              <div>
+                <span class="section-eyebrow">🔥 HIGH-WEIGHTAGE TOPICS</span>
+                <h3>Popular Placement Topics</h3>
+              </div>
+              <a href="pages/practice.html" class="btn btn-ghost btn-sm">Practice All →</a>
+            </div>
+            <div class="grid-2" style="gap:12px;">
+              <a href="pages/learn.html?topic=percentages" class="glass-card-sm interactive">
+                <div style="font-weight:700;">Percentages</div>
+                <div class="text-muted" style="font-size:0.8rem;">Fraction shortcuts & successive change</div>
+              </a>
+              <a href="pages/learn.html?topic=time-and-work" class="glass-card-sm interactive">
+                <div style="font-weight:700;">Time & Work</div>
+                <div class="text-muted" style="font-size:0.8rem;">LCM unit method & efficiency</div>
+              </a>
+              <a href="pages/learn.html?topic=number-series" class="glass-card-sm interactive">
+                <div style="font-weight:700;">Number Series</div>
+                <div class="text-muted" style="font-size:0.8rem;">Difference trees & squares</div>
+              </a>
+              <a href="pages/learn.html?topic=coding-decoding" class="glass-card-sm interactive">
+                <div style="font-weight:700;">Coding & Decoding</div>
+                <div class="text-muted" style="font-size:0.8rem;">EJOTY letter shift patterns</div>
+              </a>
+              <a href="pages/learn.html?topic=probability" class="glass-card-sm interactive">
+                <div style="font-weight:700;">Probability</div>
+                <div class="text-muted" style="font-size:0.8rem;">Coins, dice, cards & complements</div>
+              </a>
+              <a href="pages/learn.html?topic=para-jumbles" class="glass-card-sm interactive">
+                <div style="font-weight:700;">Para Jumbles</div>
+                <div class="text-muted" style="font-size:0.8rem;">Pronoun links & opener detection</div>
+              </a>
+            </div>
+          </div>
+
+          <!-- Daily Challenge & Streak Card -->
+          <div class="glass-card streak-card">
+            <span class="section-eyebrow">🎯 DAILY QUEST & STREAK ENGINE</span>
+            <h3>10-Question Daily Sprint</h3>
+            <p class="text-muted mt-1" style="font-size:0.92rem;">
+              Every day unlocks a fresh 10-question mixed aptitude gauntlet with progressive difficulty, timer pressure, and streak milestone rewards at 7, 15, and 30 days.
+            </p>
+            <div class="grid-3 mt-3" style="gap:10px;">
+              <div class="glass-card-sm">
+                <div class="text-amber" style="font-weight:700;">7-Day Reward</div>
+                <div class="text-muted" style="font-size:0.78rem;">+200 XP • +100 Coins</div>
+              </div>
+              <div class="glass-card-sm">
+                <div class="text-cyan" style="font-weight:700;">15-Day Reward</div>
+                <div class="text-muted" style="font-size:0.78rem;">+450 XP • +250 Coins</div>
+              </div>
+              <div class="glass-card-sm">
+                <div class="text-purple" style="font-weight:700;">30-Day Reward</div>
+                <div class="text-muted" style="font-size:0.78rem;">+1000 XP • +500 Coins</div>
+              </div>
+            </div>
+            <div class="flex-between mt-4 flex-wrap">
+              <span class="text-muted" style="font-size:0.84rem;" id="home-daily-card-note">Streak Freeze protection included.</span>
+              <a href="pages/daily-challenge.html" class="btn btn-primary">Play Daily Challenge →</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- BATTLE ARENA, MOCK TESTS & LEADERBOARD PREVIEW -->
+    <section class="section" style="padding-top:20px;">
+      <div class="container">
+        <div class="grid-3">
+          <div class="glass-card interactive">
+            <div class="icon-box amber">⚔️</div>
+            <h3>Battle Arena</h3>
+            <p class="text-muted mt-1" style="font-size:0.9rem;">
+              Speed Challenge, Math Battle, Logic Battle, Verbal Challenge, and Mixed Battle with live combo multipliers up to 3x.
+            </p>
+            <a href="pages/battle.html" class="btn btn-secondary btn-sm mt-3">Enter Arena →</a>
+          </div>
+
+          <div class="glass-card interactive">
+            <div class="icon-box emerald">📝</div>
+            <h3>Placement Mock Tests</h3>
+            <p class="text-muted mt-1" style="font-size:0.9rem;">
+              5 timed exam formats with question palette, mark-for-review flags, topic breakdown analytics, and attempt history.
+            </p>
+            <a href="pages/mock-tests.html" class="btn btn-outline btn-sm mt-3">Take Mock Test →</a>
+          </div>
+
+          <div class="glass-card interactive">
+            <div class="icon-box purple">🏆</div>
+            <h3>Leaderboard</h3>
+            <p class="text-muted mt-1" style="font-size:0.9rem;">
+              Track your XP, accuracy, and longest streak locally on your device, or connect Firebase Firestore for real-time global rankings.
+            </p>
+            <div class="mt-2 glass-card-sm" id="home-lb-preview" style="font-size:0.84rem;"></div>
+            <a href="pages/leaderboard.html" class="btn btn-outline btn-sm mt-3">View Rankings →</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="aq-footer"></div>
+
+  <script src="js/firebase-config.js"></script>
+  <script src="js/firebase-service.js"></script>
+  <script src="js/app.js"></script>
+  <script>
+    (function () {
+      window.AptiQuest.renderNavbar('home');
+      window.AptiQuest.renderFooter();
+
+      var user = window.AptiQuest.getActiveUser();
+      window.AptiQuest.refreshStreakStatus(user);
+      var lvl = window.AptiQuest.getLevelInfo(user.xp);
+      var today = window.AptiQuest.getLocalDateStr();
+      var doneToday = Boolean(user.dailyChallenges[today]);
+
+      document.getElementById('home-level-pill').textContent = 'Level ' + lvl.level + ' • ' + lvl.title;
+      document.getElementById('home-player-name').textContent = user.name;
+      document.getElementById('home-xp-label').textContent = user.xp + ' XP';
+      document.getElementById('home-xp-bar').style.width = Math.max(4, lvl.progressPct) + '%';
+      document.getElementById('home-xp-next').textContent = lvl.xpToNext + ' XP to Level ' + (lvl.level + 1);
+      document.getElementById('home-streak-val').textContent = '🔥 ' + user.currentStreak + ' Day' + (user.currentStreak === 1 ? '' : 's');
+      document.getElementById('home-streak-msg').textContent = doneToday ? 'Completed for today!' : 'Complete today\'s 10-Q sprint';
+      document.getElementById('home-daily-status').textContent = doneToday
+        ? 'Completed (' + user.dailyChallenges[today].score + '/10)'
+        : '10 Mixed Questions';
+      document.getElementById('home-daily-card-note').textContent = doneToday
+        ? 'Today\'s Daily Challenge is complete. Great discipline!'
+        : 'Local Date: ' + today + ' • Not completed yet today.';
+
+      var lbPreview = document.getElementById('home-lb-preview');
+      var acc = user.stats.totalAttempted > 0
+        ? Math.round((user.stats.totalCorrect / user.stats.totalAttempted) * 100)
+        : 0;
+      lbPreview.innerHTML =
+        '<div class="flex-between"><span><strong>' + window.AptiQuest.escapeHTML(user.name) + '</strong> (You)</span>' +
+        '<span class="text-cyan mono">' + user.xp + ' XP</span></div>' +
+        '<div class="text-muted mt-1" style="font-size:0.76rem;">Accuracy: ' + acc + '% • Mode: ' +
+        (window.isFirebaseConfigured() ? 'Cloud Global' : 'Local Profile') + '</div>';
+    })();
+  </script>
+</body>
+</html>
+

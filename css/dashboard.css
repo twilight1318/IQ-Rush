@@ -1,0 +1,215 @@
+/* ==========================================================================
+   AptiQuest – Dashboard, Profile, Analytics & Achievement Styles
+   ========================================================================== */
+
+.dash-hero {
+  display: grid;
+  grid-template-columns: 1.5fr 1fr;
+  gap: 22px;
+  margin-bottom: 24px;
+}
+
+.player-banner {
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.player-banner::after {
+  content: '';
+  position: absolute;
+  top: -40px;
+  right: -40px;
+  width: 220px;
+  height: 220px;
+  background: radial-gradient(circle, rgba(147, 51, 234, 0.25), transparent 70%);
+  pointer-events: none;
+}
+
+.player-header {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+
+.player-avatar-lg {
+  width: 72px;
+  height: 72px;
+  border-radius: 20px;
+  background: var(--grad-primary);
+  display: grid;
+  place-items: center;
+  font-family: var(--font-display);
+  font-size: 1.8rem;
+  font-weight: 800;
+  color: #fff;
+  box-shadow: var(--glow-cyan);
+  flex-shrink: 0;
+}
+
+.level-ring-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 12px;
+  border-radius: var(--radius-pill);
+  background: rgba(6, 182, 212, 0.16);
+  border: 1px solid rgba(6, 182, 212, 0.35);
+  color: var(--neon-cyan-light);
+  font-size: 0.78rem;
+  font-weight: 700;
+}
+
+.stat-grid-4 {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.stat-card {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  position: relative;
+}
+
+.stat-label {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.stat-value {
+  font-family: var(--font-display);
+  font-size: 1.85rem;
+  font-weight: 700;
+}
+
+.stat-sub {
+  font-size: 0.8rem;
+  color: var(--text-dim);
+}
+
+.dash-main-grid {
+  display: grid;
+  grid-template-columns: 1.55fr 1fr;
+  gap: 22px;
+  margin-bottom: 24px;
+}
+
+.chart-card {
+  min-height: 310px;
+  display: flex;
+  flex-direction: column;
+}
+
+.chart-wrap {
+  position: relative;
+  flex: 1;
+  min-height: 220px;
+  margin-top: 12px;
+}
+
+/* Streak Widget */
+.streak-card {
+  background: linear-gradient(155deg, rgba(245, 158, 11, 0.12), rgba(17, 25, 52, 0.88));
+  border-color: rgba(245, 158, 11, 0.32);
+}
+
+.streak-week-strip {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 8px;
+  margin-top: 14px;
+}
+
+.streak-day-cell {
+  border-radius: 12px;
+  padding: 9px 4px;
+  text-align: center;
+  border: 1px solid var(--border-subtle);
+  background: rgba(9, 14, 33, 0.72);
+  font-size: 0.74rem;
+}
+
+.streak-day-cell.done {
+  border-color: rgba(16, 185, 129, 0.5);
+  background: rgba(16, 185, 129, 0.16);
+  color: #6ee7b7;
+}
+
+.streak-day-cell.frozen {
+  border-color: rgba(6, 182, 212, 0.5);
+  background: rgba(6, 182, 212, 0.15);
+  color: var(--neon-cyan-light);
+}
+
+.streak-day-cell.today {
+  border-color: rgba(245, 158, 11, 0.6);
+}
+
+/* Smart Recommendations */
+.rec-item {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 14px;
+  border-radius: 14px;
+  background: rgba(9, 14, 33, 0.65);
+  border: 1px solid var(--border-subtle);
+}
+
+.rec-item + .rec-item {
+  margin-top: 10px;
+}
+
+/* Achievement Gallery */
+.badge-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+  gap: 14px;
+}
+
+.achievement-card {
+  padding: 16px;
+  border-radius: 16px;
+  background: rgba(9, 14, 33, 0.72);
+  border: 1px solid var(--border-subtle);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  transition: transform 0.2s ease, border-color 0.2s ease;
+}
+
+.achievement-card.unlocked {
+  border-color: rgba(6, 182, 212, 0.45);
+  background: linear-gradient(155deg, rgba(6, 182, 212, 0.12), rgba(17, 25, 52, 0.8));
+}
+
+.achievement-card.locked {
+  opacity: 0.56;
+  filter: grayscale(0.45);
+}
+
+.achievement-icon {
+  font-size: 1.7rem;
+}
+
+/* Topic Mastery Bars */
+.topic-bar-row {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.topic-bar-row + .topic-bar-row {
+  margin-top: 12px;
+}
+

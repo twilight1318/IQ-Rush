@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Player Profile & Achievements – AptiQuest</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&family=Space+Grotesk:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/dashboard.css">
+  <link rel="stylesheet" href="../css/responsive.css">
+</head>
+<body data-root="..">
+  <div id="aq-navbar"></div>
+
+  <main class="page-shell">
+    <div class="container">
+      <div class="glass-card mb-4">
+        <div class="flex-between flex-wrap">
+          <div class="player-header">
+            <div class="player-avatar-lg" id="prof-avatar">C</div>
+            <div>
+              <h1 id="prof-name" style="font-size:1.75rem;">Challenger</h1>
+              <div class="text-muted" id="prof-email">Guest Session</div>
+              <div class="flex-center flex-wrap mt-2">
+                <span class="level-ring-badge" id="prof-level">Level 1 – Beginner</span>
+                <span class="pill-badge amber" id="prof-coins">100 Coins</span>
+                <span class="pill-badge cyan" id="prof-xp">0 XP</span>
+              </div>
+            </div>
+          </div>
+          <div class="flex-center flex-wrap">
+            <a href="../dashboard.html" class="btn btn-outline btn-sm">← Dashboard</a>
+            <button type="button" class="btn btn-danger btn-sm" id="prof-logout-btn">Sign Out</button>
+          </div>
+        </div>
+
+        <form id="prof-edit-form" class="mt-4" style="max-width:460px;">
+          <div class="form-group">
+            <label class="form-label" for="prof-new-name">Update Display Name</label>
+            <div class="flex-center">
+              <input type="text" id="prof-new-name" class="form-control" required minlength="2">
+              <button type="submit" class="btn btn-primary btn-sm">Save</button>
+            </div>
+          </div>
+        </form>
+      </div>
+
+      <div class="grid-2 mb-4">
+        <div class="glass-card">
+          <h3 class="mb-2">Bookmarked Formulas (<span id="prof-bm-f-count">0</span>)</h3>
+          <div id="prof-bm-formulas"></div>
+          <a href="formulas.html" class="btn btn-outline btn-sm mt-3">Open Formula Book →</a>
+        </div>
+        <div class="glass-card">
+          <h3 class="mb-2">Bookmarked Questions (<span id="prof-bm-q-count">0</span>)</h3>
+          <div id="prof-bm-questions"></div>
+          <a href="practice.html?topic=bookmarked" class="btn btn-outline btn-sm mt-3">Practice Bookmarked →</a>
+        </div>
+      </div>
+
+      <div class="glass-card mb-4">
+        <h3 class="mb-3">Recent Question Activity</h3>
+        <div id="prof-q-history"></div>
+      </div>
+
+      <div class="glass-card">
+        <h3 class="mb-3">All Achievements & Rewards</h3>
+        <div class="badge-grid" id="prof-badges"></div>
+      </div>
+    </div>
+  </main>
+
+  <div id="aq-footer"></div>
+
+  <script src="../js/firebase-config.js"></script>
+  <script src="../js/firebase-service.js"></script>
+  <script src="../js/app.js"></script>
+  <script src="../js/auth.js"></script>
+  <script src="../data/formulas.js"></script>
+  <script src="../data/lessons-quant.js"></script>
+  <script src="../data/lessons-logical.js"></script>
+  <script src="../data/lessons-verbal.js"></script>
+  <script src="../data/lessons.js"></script>
+  <script src="../data/questions.js"></script>
+  <script>
+    (function () {
+      window.AptiQuest.renderNavbar('');
+      window.AptiQuest.renderFooter();
+
+      function renderProfile() {
+        var user = window.AptiQuest.getActiveUser();
+        var lvl = window.AptiQuest.getLevelInfo(user.xp);
+        document.getElementById('prof-avatar').textContent = (user.name || 'C').charAt(0).toUpperCase();
+        document.getElementById('prof-name').textContent = user.name;
+        document.getElementById('prof-new-name').value = user.name;
+        document.getElementById('prof-email').textContent = user.email ? user.email : 'Guest Mode (LocalStorage)';
+        document.getElementById('prof-level').textContent = 'Level ' + lvl.level + ' – ' + lvl.title;
+        document.getElementById('prof-coins').textContent = user.coins + ' Coins';
+        document.getElementById('prof-xp').textContent = user.xp + ' XP';
+
+        // Bookmarked Formulas
+        var formulas = window.AptiQuestFormulas || [];
+        document.getElementById('prof-bm-f-count').textContent = user.bookmarkedFormulas.length;
+        document.getElementById('prof-bm-formulas').innerHTML = user.bookmarkedFormulas.length
+          ? user.bookmarkedFormulas.map(function (id) {
+              var f = formulas.find(function (item) { return item.id === id; });
+              return f ? '<div class="rec-item"><span>📐 ' + window.AptiQuest.escapeHTML(f.name) + '</span><span class="pill-badge purple">' + window.AptiQuest.escapeHTML(f.topic) + '</span></div>' : '';
+            }).join('')
+          : '<p class="text-muted" style="font-size:0.88rem;">No formulas bookmarked yet.</p>';
+
+        // Bookmarked Questions
+        var bank = window.getAptiQuestQuestions();
+        document.getElementById('prof-bm-q-count').textContent = user.bookmarkedQuestions.length;
+        document.getElementById('prof-bm-questions').innerHTML = user.bookmarkedQuestions.length
+          ? user.bookmarkedQuestions.slice(0, 5).map(function (qid) {
+              var q = bank.find(function (item) { return item.id === qid; });
+              return q ? '<div class="rec-item"><span style="font-size:0.86rem;">' + window.AptiQuest.escapeHTML(q.q.slice(0, 75)) + '...</span></div>' : '';
+            }).join('')
+          : '<p class="text-muted" style="font-size:0.88rem;">No questions bookmarked yet.</p>';
+
+        // Recent Question History
+        var histEl = document.getElementById('prof-q-history');
+        histEl.innerHTML = user.questionHistory.length
+          ? user.questionHistory.slice(0, 8).map(function (h) {
+              return '<div class="rec-item">' +
+                '<div><strong>' + window.AptiQuest.escapeHTML(h.topicName) + '</strong> <span class="text-muted" style="font-size:0.8rem;">• ' + new Date(h.at).toLocaleString() + '</span></div>' +
+                '<span class="pill-badge ' + (h.isCorrect ? 'emerald' : 'rose') + '">' + (h.isCorrect ? 'Correct' : 'Incorrect') + ' (' + h.timeSpent + 's)</span>' +
+                '</div>';
+            }).join('')
+          : '<p class="text-muted" style="font-size:0.88rem;">No question attempts recorded yet.</p>';
+
+        // Badges
+        document.getElementById('prof-badges').innerHTML = window.AptiQuest.ACHIEVEMENTS.map(function (b) {
+          var unlocked = user.unlockedBadges.indexOf(b.id) !== -1;
+          return '<div class="achievement-card ' + (unlocked ? 'unlocked' : 'locked') + '">' +
+            '<div class="flex-between"><span class="achievement-icon">' + b.icon + '</span>' +
+            '<span class="pill-badge ' + (unlocked ? 'emerald' : '') + '">' + (unlocked ? 'Unlocked' : '+' + b.rewardCoins + ' Coins') + '</span></div>' +
+            '<div style="font-weight:700;">' + window.AptiQuest.escapeHTML(b.title) + '</div>' +
+            '<div class="text-muted" style="font-size:0.82rem;">' + window.AptiQuest.escapeHTML(b.desc) + '</div>' +
+            '</div>';
+        }).join('');
+      }
+
+      document.getElementById('prof-edit-form').addEventListener('submit', function (e) {
+        e.preventDefault();
+        var val = document.getElementById('prof-new-name').value.trim();
+        if (val.length < 2) {
+          window.AptiQuest.showToast('Name must be at least 2 characters.', 'error');
+          return;
+        }
+        var u = window.AptiQuest.getActiveUser();
+        u.name = val;
+        window.AptiQuest.saveActiveUser(u);
+        window.AptiQuest.showToast('Display name updated!', 'success');
+        renderProfile();
+      });
+
+      document.getElementById('prof-logout-btn').addEventListener('click', function () {
+        window.AptiQuestAuth.logoutUser().then(function () {
+          window.location.href = '../index.html';
+        });
+      });
+
+      renderProfile();
+    })();
+  </script>
+</body>
+</html>
+

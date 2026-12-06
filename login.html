@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login – AptiQuest Placement Battle Arena</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&family=Space+Grotesk:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body data-root=".">
+  <div id="aq-navbar"></div>
+
+  <main class="auth-wrapper">
+    <div class="container" style="display:grid;place-items:center;">
+      <div class="glass-card auth-card">
+        <span class="pill-badge cyan mb-2">🎮 PLAYER SIGN IN</span>
+        <h1 class="mb-1" style="font-size:1.85rem;">Welcome Back, Challenger</h1>
+        <p class="text-muted mb-3" style="font-size:0.9rem;">
+          Sign in to access your saved XP, streak calendar, bookmarks, and placement analytics.
+        </p>
+
+        <div id="auth-mode-banner" class="alert-banner info"></div>
+        <div id="login-alert" class="alert-banner hidden"></div>
+
+        <form id="login-form" novalidate>
+          <div class="form-group">
+            <label class="form-label" for="login-email">Email Address</label>
+            <input class="form-control" type="email" id="login-email" placeholder="you@college.edu" required>
+            <span class="form-error" id="login-email-err"></span>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="login-password">Password</label>
+            <input class="form-control" type="password" id="login-password" placeholder="Enter your password" required>
+            <span class="form-error" id="login-pass-err"></span>
+          </div>
+
+          <button type="submit" class="btn btn-primary" style="width:100%;">⚡ Sign In to Arena</button>
+        </form>
+
+        <div class="flex-between mt-3">
+          <button type="button" class="btn btn-ghost btn-sm" id="toggle-reset-btn">Forgot Password?</button>
+          <a href="register.html" class="text-cyan" style="font-size:0.88rem;font-weight:600;">Create Account →</a>
+        </div>
+
+        <!-- Password Reset Panel -->
+        <div id="reset-panel" class="glass-card-sm mt-3 hidden">
+          <h3 style="font-size:1rem;" class="mb-1">Reset Password</h3>
+          <p class="text-muted mb-2" style="font-size:0.82rem;" id="reset-hint-text"></p>
+          <form id="reset-form" novalidate>
+            <div class="form-group">
+              <label class="form-label" for="reset-email">Account Email</label>
+              <input class="form-control" type="email" id="reset-email" placeholder="you@college.edu" required>
+            </div>
+            <div class="form-group" id="reset-new-pw-group">
+              <label class="form-label" for="reset-new-pw">New Password (Local Mode)</label>
+              <input class="form-control" type="password" id="reset-new-pw" placeholder="Minimum 6 characters">
+            </div>
+            <button type="submit" class="btn btn-secondary btn-sm" style="width:100%;">Reset Password</button>
+          </form>
+        </div>
+
+        <div class="mt-3" style="border-top:1px solid var(--border-subtle);padding-top:14px;text-align:center;">
+          <a href="dashboard.html" class="btn btn-outline btn-sm" style="width:100%;">Continue as Guest Challenger →</a>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <div id="aq-footer"></div>
+
+  <script src="js/firebase-config.js"></script>
+  <script src="js/firebase-service.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/auth.js"></script>
+  <script>
+    (function () {
+      window.AptiQuest.renderNavbar('');
+      window.AptiQuest.renderFooter();
+
+      var isCloud = window.isFirebaseConfigured();
+      document.getElementById('auth-mode-banner').innerHTML = isCloud
+        ? '<span>☁️</span><span><strong>Firebase Cloud Mode:</strong> Accounts sync with Firebase Authentication & Firestore.</span>'
+        : '<span>💾</span><span><strong>Local Storage Mode:</strong> Accounts are stored safely in your browser. Add Firebase keys in <code>js/firebase-config.js</code> for cloud sync.</span>';
+
+      document.getElementById('reset-hint-text').textContent = isCloud
+        ? 'We will send a password reset email via Firebase Auth.'
+        : 'In Local Storage mode, enter your registered email and a new password.';
+      if (isCloud) {
+        document.getElementById('reset-new-pw-group').classList.add('hidden');
+      }
+
+      var alertEl = document.getElementById('login-alert');
+      function showAlert(msg, type) {
+        alertEl.className = 'alert-banner ' + type;
+        alertEl.textContent = msg;
+        alertEl.classList.remove('hidden');
+      }
+
+      document.getElementById('toggle-reset-btn').addEventListener('click', function () {
+        document.getElementById('reset-panel').classList.toggle('hidden');
+      });
+
+      document.getElementById('login-form').addEventListener('submit', function (e) {
+        e.preventDefault();
+        alertEl.classList.add('hidden');
+        document.getElementById('login-email-err').textContent = '';
+        document.getElementById('login-pass-err').textContent = '';
+
+        var email = document.getElementById('login-email').value.trim();
+        var password = document.getElementById('login-password').value;
+
+        if (!email) {
+          document.getElementById('login-email-err').textContent = 'Email is required.';
+          return;
+        }
+        if (!password) {
+          document.getElementById('login-pass-err').textContent = 'Password is required.';
+          return;
+        }
+
+        window.AptiQuestAuth.loginUser({ email: email, password: password })
+          .then(function () {
+            showAlert('Login successful! Entering your dashboard...', 'success');
+            setTimeout(function () { window.location.href = 'dashboard.html'; }, 600);
+          })
+          .catch(function (err) {
+            showAlert(err.message || 'Unable to sign in.', 'error');
+          });
+      });
+
+      document.getElementById('reset-form').addEventListener('submit', function (e) {
+        e.preventDefault();
+        var email = document.getElementById('reset-email').value.trim();
+        var newPw = document.getElementById('reset-new-pw').value;
+        window.AptiQuestAuth.resetPassword(email, newPw)
+          .then(function (msg) { showAlert(msg, 'success'); })
+          .catch(function (err) { showAlert(err.message, 'error'); });
+      });
+    })();
+  </script>
+</body>
+</html>
+
